@@ -1,0 +1,42 @@
+server:
+  port: 8081
+
+spring:
+  application:
+    name: rag-search-api
+
+  datasource:
+    url: <url to vector database>/textvectorizer
+    username: textvectorizer
+    password: textvectorizer
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info,metrics
+
+logging:
+  level:
+    root: INFO
+    com.example.ragsearchapi: DEBUG
+
+ionos:
+  api-key: ${API_KEY_FROM_FILE}
+  open-ai-base-url: https://openai.inference.de-txl.ionos.com/v1
+
+  # Must match the model used during ingestion.
+  embedding-model: ${IONOS_EMBEDDING_MODEL:BAAI/bge-m3}
+
+  # Replace with a real chat/instruct model from /v1/models if this exact one is unavailable.
+  chat-model: ${IONOS_CHAT_MODEL:mistralai/Mistral-Small-24B-Instruct}
+#  chat-model: ${IONOS_CHAT_MODEL:Qwen/Qwen2.5-72B-Instruct}
+# optional:
+# meta-llama/Llama-3.3-70B-Instruct
+# mistralai/Mistral-Small-24B-Instruct
+# mistralai/Mistral-Nemo-Instruct-2407
+
+rag:
+  default-top-k: 5
+  max-top-k: 20
+  max-context-chars: 8000
